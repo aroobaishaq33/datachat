@@ -19,5 +19,6 @@
 ## 3. Olist Brazilian E-Commerce
 - Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - Licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). The sampled file used here is shared under the same terms.
+- Licence confirmed on the Kaggle dataset page on 12 December 2026.
 - Rows: 112,650 after merging order items, orders and product categories (random sample of 50,000 used for the app, seed 42)
 - Columns: order_id, order_item_id, product_id, seller_id, price, freight_value, customer_id, order_status, order_purchase_timestamp, product_category_name_english
