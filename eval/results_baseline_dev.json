@@ -4,57 +4,57 @@
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 3.31,
+    "latency": 3.05,
     "truth": 3741.0,
     "result": 3741,
-    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)]\nresult = valid_df[\"CustomerID\"].nunique()"
+    "code": "result = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]['CustomerID'].nunique()"
   },
   {
     "id": "OR-01",
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 2.94,
+    "latency": 2.48,
     "truth": 3741.0,
     "result": 3741,
-    "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]\nresult = filtered_df['CustomerID'].nunique()"
+    "code": "result = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]['CustomerID'].nunique()"
   },
   {
     "id": "OR-01",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 3.38,
+    "latency": 2.44,
     "truth": 3741.0,
     "result": 3741,
-    "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]\nresult = filtered_df['CustomerID'].nunique()"
+    "code": "filtered_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)]\nresult = filtered_df[\"CustomerID\"].nunique()"
   },
   {
     "id": "OR-02",
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 3.02,
+    "latency": 2.28,
     "truth": 1018541.49,
     "result": 1018541.491,
-    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)]\nresult = (valid_df[\"Quantity\"] * valid_df[\"UnitPrice\"]).sum()"
+    "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]\nresult = (filtered_df['Quantity'] * filtered_df['UnitPrice']).sum()"
   },
   {
     "id": "OR-02",
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 7.14,
+    "latency": 2.51,
     "truth": 1018541.49,
     "result": 1018541.491,
-    "code": "filtered_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)]\nresult = (filtered_df[\"Quantity\"] * filtered_df[\"UnitPrice\"]).sum()"
+    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)]\nresult = (valid_df[\"Quantity\"] * valid_df[\"UnitPrice\"]).sum()"
   },
   {
     "id": "OR-02",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 6.55,
+    "latency": 2.94,
     "truth": 1018541.49,
     "result": 1018541.491,
     "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]\nresult = (filtered_df['Quantity'] * filtered_df['UnitPrice']).sum()"
@@ -64,7 +64,7 @@
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 6.06,
+    "latency": 2.51,
     "truth": "United Kingdom",
     "result": "United Kingdom",
     "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]\nrevenue_df = filtered_df.assign(Revenue=filtered_df['Quantity'] * filtered_df['UnitPrice'])\ncountry_revenue = revenue_df.groupby('Country')['Revenue'].sum()\nresult = country_revenue.idxmax()"
@@ -74,27 +74,27 @@
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 4.34,
+    "latency": 2.38,
     "truth": "United Kingdom",
     "result": "United Kingdom",
-    "code": "valid_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]\nvalid_df = valid_df.assign(Revenue=valid_df['Quantity'] * valid_df['UnitPrice'])\nresult = valid_df.groupby('Country')['Revenue'].sum().idxmax()"
+    "code": "filtered_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)].copy()\nfiltered_df[\"Revenue\"] = filtered_df[\"Quantity\"] * filtered_df[\"UnitPrice\"]\nresult = (\n    filtered_df.groupby(\"Country\")[\"Revenue\"].sum().idxmax()\n)"
   },
   {
     "id": "OR-03",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 8.74,
+    "latency": 2.38,
     "truth": "United Kingdom",
     "result": "United Kingdom",
-    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)].copy()\nvalid_df[\"Revenue\"] = valid_df[\"Quantity\"] * valid_df[\"UnitPrice\"]\nresult = valid_df.groupby(\"Country\")[\"Revenue\"].sum().idxmax()"
+    "code": "filtered_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)].copy()\nfiltered_df[\"Revenue\"] = filtered_df[\"Quantity\"] * filtered_df[\"UnitPrice\"]\nresult = (\n    filtered_df.groupby(\"Country\")[\"Revenue\"].sum().idxmax()\n)"
   },
   {
     "id": "ST-01",
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 6.09,
+    "latency": 2.29,
     "truth": 395.0,
     "result": 395,
     "code": "result = len(df)"
@@ -104,47 +104,47 @@
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 2.99,
+    "latency": 2.12,
     "truth": 395.0,
     "result": 395,
     "code": "result = len(df)"
   },
   {
     "id": "ST-01",
-    "run": 2,
-    "ran": true,
-    "correct": true,
-    "latency": 2.14,
-    "truth": 395.0,
-    "result": 395,
-    "code": "result = len(df)"
-  },
-  {
-    "id": "ST-02",
-    "run": 0,
-    "ran": true,
-    "correct": true,
-    "latency": 5.44,
-    "truth": 10.42,
-    "result": 10.415189873417722,
-    "code": "result = df['G3'].mean()"
-  },
-  {
-    "id": "ST-02",
-    "run": 1,
-    "ran": true,
-    "correct": true,
-    "latency": 2.31,
-    "truth": 10.42,
-    "result": 10.415189873417722,
-    "code": "result = df['G3'].mean()"
-  },
-  {
-    "id": "ST-02",
     "run": 2,
     "ran": true,
     "correct": true,
     "latency": 2.27,
+    "truth": 395.0,
+    "result": 395,
+    "code": "result = len(df)"
+  },
+  {
+    "id": "ST-02",
+    "run": 0,
+    "ran": true,
+    "correct": true,
+    "latency": 2.17,
+    "truth": 10.42,
+    "result": 10.415189873417722,
+    "code": "result = df['G3'].mean()"
+  },
+  {
+    "id": "ST-02",
+    "run": 1,
+    "ran": true,
+    "correct": true,
+    "latency": 2.23,
+    "truth": 10.42,
+    "result": 10.415189873417722,
+    "code": "result = df[\"G3\"].mean()"
+  },
+  {
+    "id": "ST-02",
+    "run": 2,
+    "ran": true,
+    "correct": true,
+    "latency": 2.18,
     "truth": 10.42,
     "result": 10.415189873417722,
     "code": "result = df['G3'].mean()"
@@ -154,27 +154,27 @@
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 2.34,
+    "latency": 2.35,
     "truth": "M",
     "result": "M",
-    "code": "avg_g3 = df.groupby('sex')['G3'].mean()\nresult = avg_g3.idxmax()"
+    "code": "avg_g3_by_sex = df.groupby('sex')['G3'].mean()\nresult = avg_g3_by_sex.idxmax()"
   },
   {
     "id": "ST-03",
     "run": 1,
-    "ran": true,
-    "correct": true,
-    "latency": 6.43,
+    "ran": false,
+    "correct": false,
+    "latency": 17.77,
     "truth": "M",
-    "result": "M",
-    "code": "avg_g3 = df.groupby('sex')['G3'].mean()\nresult = avg_g3.idxmax()"
+    "result": "Code did not set a variable named result",
+    "code": ""
   },
   {
     "id": "ST-03",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 2.27,
+    "latency": 7.97,
     "truth": "M",
     "result": "M",
     "code": "avg_g3 = df.groupby('sex')['G3'].mean()\nresult = avg_g3.idxmax()"
@@ -184,7 +184,7 @@
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 6.57,
+    "latency": 2.2,
     "truth": 46631.0,
     "result": 46631,
     "code": "result = df[\"order_id\"].nunique()"
@@ -194,27 +194,27 @@
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 3.05,
+    "latency": 2.24,
     "truth": 46631.0,
     "result": 46631,
-    "code": "result = df[\"order_id\"].nunique()"
+    "code": "result = df['order_id'].nunique()"
   },
   {
     "id": "OL-01",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 2.25,
+    "latency": 2.26,
     "truth": 46631.0,
     "result": 46631,
-    "code": "result = df[\"order_id\"].nunique()"
+    "code": "result = df['order_id'].nunique()"
   },
   {
     "id": "OL-02",
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 4.31,
+    "latency": 2.61,
     "truth": 6064579.1,
     "result": 6064579.1,
     "code": "result = df[\"price\"].sum()"
@@ -224,7 +224,7 @@
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 4.61,
+    "latency": 2.53,
     "truth": 6064579.1,
     "result": 6064579.1,
     "code": "result = df[\"price\"].sum()"
@@ -234,7 +234,7 @@
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 2.46,
+    "latency": 2.19,
     "truth": 6064579.1,
     "result": 6064579.1,
     "code": "result = df[\"price\"].sum()"
@@ -244,27 +244,27 @@
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 2.34,
+    "latency": 2.25,
+    "truth": "watches_gifts",
+    "result": "watches_gifts",
+    "code": "result = (\n    df.groupby(\"product_category_name_english\")[\"price\"]\n    .sum()\n    .idxmax()\n)"
+  },
+  {
+    "id": "OL-03",
+    "run": 1,
+    "ran": true,
+    "correct": true,
+    "latency": 2.51,
     "truth": "watches_gifts",
     "result": "watches_gifts",
     "code": "result = df.groupby('product_category_name_english')['price'].sum().idxmax()"
   },
   {
     "id": "OL-03",
-    "run": 1,
-    "ran": true,
-    "correct": true,
-    "latency": 5.68,
-    "truth": "watches_gifts",
-    "result": "watches_gifts",
-    "code": "result = (\n    df.groupby(\"product_category_name_english\")[\"price\"]\n    .sum()\n    .idxmax()\n)"
-  },
-  {
-    "id": "OL-03",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 2.3,
+    "latency": 2.25,
     "truth": "watches_gifts",
     "result": "watches_gifts",
     "code": "result = (\n    df.groupby(\"product_category_name_english\")[\"price\"]\n    .sum()\n    .idxmax()\n)"
@@ -274,7 +274,7 @@
     "run": 0,
     "ran": true,
     "correct": true,
-    "latency": 2.29,
+    "latency": 2.17,
     "truth": 20.03,
     "result": 20.0263456,
     "code": "result = df[\"freight_value\"].mean()"
@@ -284,19 +284,139 @@
     "run": 1,
     "ran": true,
     "correct": true,
-    "latency": 2.3,
+    "latency": 2.17,
     "truth": 20.03,
     "result": 20.0263456,
-    "code": "result = df[\"freight_value\"].mean()"
+    "code": "result = df['freight_value'].mean()"
   },
   {
     "id": "OL-04",
     "run": 2,
     "ran": true,
     "correct": true,
-    "latency": 11.16,
+    "latency": 2.35,
     "truth": 20.03,
     "result": 20.0263456,
-    "code": "result = df[\"freight_value\"].mean()"
+    "code": "result = df['freight_value'].mean()"
+  },
+  {
+    "id": "OR-11",
+    "run": 0,
+    "ran": true,
+    "correct": true,
+    "latency": 2.86,
+    "truth": "2011-12",
+    "result": "2011-12",
+    "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)].copy()\nfiltered_df['InvoiceDate'] = filtered_df['InvoiceDate'].astype('datetime64[ns]')\nfiltered_df['Revenue'] = filtered_df['Quantity'] * filtered_df['UnitPrice']\nfiltered_df['YearMonth'] = filtered_df['InvoiceDate'].dt.to_period('M')\n\nmonthly_revenue = filtered_df.groupby('YearMonth')['Revenue'].sum().sort_index()\nrevenue_diff = monthly_revenue.diff()\n\nresult = str(revenue_diff.idxmin())"
+  },
+  {
+    "id": "OR-11",
+    "run": 1,
+    "ran": true,
+    "correct": true,
+    "latency": 3.09,
+    "truth": "2011-12",
+    "result": "2011-12",
+    "code": "filtered_df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)].copy()\n\nfiltered_df['InvoiceDate'] = pd.to_datetime(filtered_df['InvoiceDate'])\nfiltered_df['Revenue'] = filtered_df['Quantity'] * filtered_df['UnitPrice']\nfiltered_df['YearMonth'] = filtered_df['InvoiceDate'].dt.to_period('M')\n\nmonthly_revenue = filtered_df.groupby('YearMonth')['Revenue'].sum().reset_index()\nmonthly_revenue['Revenue_Diff'] = monthly_revenue['Revenue'].diff()\n\nmin_diff_row = monthly_revenue.loc[monthly_revenue['Revenue_Diff'].idxmin()]\nresult = str(min_diff_row['YearMonth'])"
+  },
+  {
+    "id": "OR-11",
+    "run": 2,
+    "ran": true,
+    "correct": true,
+    "latency": 2.78,
+    "truth": "2011-12",
+    "result": "2011-12",
+    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)].copy()\n\nvalid_df[\"InvoiceDate\"] = valid_df[\"InvoiceDate\"].astype(str)\nvalid_df[\"YearMonth\"] = valid_df[\"InvoiceDate\"].str[:7]\nvalid_df[\"Revenue\"] = valid_df[\"Quantity\"] * valid_df[\"UnitPrice\"]\n\nmonthly_revenue = valid_df.groupby(\"YearMonth\")[\"Revenue\"].sum().sort_index()\n\nrevenue_diff = monthly_revenue.diff()\n\nresult = revenue_diff.idxmin()"
+  },
+  {
+    "id": "OR-12",
+    "run": 0,
+    "ran": false,
+    "correct": false,
+    "latency": 17.76,
+    "truth": 12346.0,
+    "result": "Code did not set a variable named result",
+    "code": ""
+  },
+  {
+    "id": "OR-12",
+    "run": 1,
+    "ran": true,
+    "correct": true,
+    "latency": 8.13,
+    "truth": 12346.0,
+    "result": 12346,
+    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)]\nrevenue = valid_df[\"Quantity\"] * valid_df[\"UnitPrice\"]\ntotal_revenue = valid_df.assign(Revenue=revenue).groupby(\"CustomerID\")[\"Revenue\"].sum()\nresult = int(total_revenue.idxmax())"
+  },
+  {
+    "id": "OR-12",
+    "run": 2,
+    "ran": true,
+    "correct": true,
+    "latency": 2.37,
+    "truth": 12346.0,
+    "result": 12346,
+    "code": "valid_df = df[(df[\"Quantity\"] > 0) & (df[\"UnitPrice\"] > 0)].copy()\nvalid_df[\"Revenue\"] = valid_df[\"Quantity\"] * valid_df[\"UnitPrice\"]\nrevenue_by_customer = valid_df.groupby(\"CustomerID\")[\"Revenue\"].sum()\nresult = int(revenue_by_customer.idxmax())"
+  },
+  {
+    "id": "ST-11",
+    "run": 0,
+    "ran": true,
+    "correct": true,
+    "latency": 2.44,
+    "truth": 0.72,
+    "result": 0.7215828900228001,
+    "code": "median_abs = df['absences'].median()\nabove_median_g3 = df[df['absences'] > median_abs]['G3'].mean()\nother_g3 = df[df['absences'] <= median_abs]['G3'].mean()\nresult = above_median_g3 - other_g3"
+  },
+  {
+    "id": "ST-11",
+    "run": 1,
+    "ran": true,
+    "correct": true,
+    "latency": 2.38,
+    "truth": 0.72,
+    "result": 0.7215828900228001,
+    "code": "median_abs = df[\"absences\"].median()\nhigh_abs_g3 = df[df[\"absences\"] > median_abs][\"G3\"].mean()\nother_g3 = df[df[\"absences\"] <= median_abs][\"G3\"].mean()\nresult = high_abs_g3 - other_g3"
+  },
+  {
+    "id": "ST-11",
+    "run": 2,
+    "ran": true,
+    "correct": true,
+    "latency": 2.39,
+    "truth": 0.72,
+    "result": 0.7215828900228001,
+    "code": "median_abs = df['absences'].median()\nabove_median_g3 = df[df['absences'] > median_abs]['G3'].mean()\nother_g3 = df[df['absences'] <= median_abs]['G3'].mean()\nresult = above_median_g3 - other_g3"
+  },
+  {
+    "id": "OL-11",
+    "run": 0,
+    "ran": true,
+    "correct": true,
+    "latency": 2.53,
+    "truth": "musical_instruments",
+    "result": "musical_instruments",
+    "code": "category_stats = df.groupby('product_category_name_english')['price'].agg(['count', 'mean'])\nvalid_categories = category_stats[category_stats['count'] >= 100]\nresult = valid_categories['mean'].idxmax()"
+  },
+  {
+    "id": "OL-11",
+    "run": 1,
+    "ran": true,
+    "correct": true,
+    "latency": 2.34,
+    "truth": "musical_instruments",
+    "result": "musical_instruments",
+    "code": "category_stats = df.groupby('product_category_name_english')['price'].agg(['count', 'mean'])\nvalid_categories = category_stats[category_stats['count'] >= 100]\nresult = valid_categories['mean'].idxmax()"
+  },
+  {
+    "id": "OL-11",
+    "run": 2,
+    "ran": true,
+    "correct": true,
+    "latency": 2.2,
+    "truth": "musical_instruments",
+    "result": "musical_instruments",
+    "code": "category_stats = df.groupby('product_category_name_english')['price'].agg(['mean', 'count'])\nfiltered_categories = category_stats[category_stats['count'] >= 100]\nresult = filtered_categories['mean'].idxmax()"
   }
 ]
