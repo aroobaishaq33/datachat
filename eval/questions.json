@@ -1,0 +1,212 @@
+[
+  {
+    "id": "OR-01",
+    "split": "dev",
+    "dataset": "online_retail",
+    "question": "How many unique customers are there (ignore returns and rows with zero price)?",
+    "answer": 3741.0
+  },
+  {
+    "id": "OR-02",
+    "split": "dev",
+    "dataset": "online_retail",
+    "question": "What is the total revenue (quantity times unit price) (ignore returns and rows with zero price)?",
+    "answer": 1018541.49
+  },
+  {
+    "id": "OR-03",
+    "split": "dev",
+    "dataset": "online_retail",
+    "question": "Which country has the highest total revenue (ignore returns and rows with zero price)?",
+    "answer": "United Kingdom"
+  },
+  {
+    "id": "OR-04",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "Which product description sold the most units (ignore returns and rows with zero price)?",
+    "answer": "MEDIUM CERAMIC TOP STORAGE JAR"
+  },
+  {
+    "id": "OR-05",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "Which month (as YYYY-MM) had the highest revenue (ignore returns and rows with zero price)?",
+    "answer": "2011-01"
+  },
+  {
+    "id": "OR-06",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "What is the average revenue per invoice (ignore returns and rows with zero price)?",
+    "answer": 75.41
+  },
+  {
+    "id": "OR-07",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "How many distinct invoices are from Germany (ignore returns and rows with zero price)?",
+    "answer": 308.0
+  },
+  {
+    "id": "OR-08",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "What is the average unit price (ignore returns and rows with zero price)?",
+    "answer": 4.15
+  },
+  {
+    "id": "OR-09",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "What percentage of total revenue comes from the United Kingdom (ignore returns and rows with zero price)?",
+    "answer": 85.81
+  },
+  {
+    "id": "OR-10",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "How many units were sold in December 2010 (ignore returns and rows with zero price)?",
+    "answer": 33597.0
+  },
+  {
+    "id": "ST-01",
+    "split": "dev",
+    "dataset": "student",
+    "question": "How many students are in the data?",
+    "answer": 395.0
+  },
+  {
+    "id": "ST-02",
+    "split": "dev",
+    "dataset": "student",
+    "question": "What is the average final grade (G3)?",
+    "answer": 10.42
+  },
+  {
+    "id": "ST-03",
+    "split": "dev",
+    "dataset": "student",
+    "question": "Which sex has the higher average G3?",
+    "answer": "M"
+  },
+  {
+    "id": "ST-04",
+    "split": "test",
+    "dataset": "student",
+    "question": "How many students have at least one past class failure?",
+    "answer": 83.0
+  },
+  {
+    "id": "ST-05",
+    "split": "test",
+    "dataset": "student",
+    "question": "What is the average G3 of students who have internet access at home?",
+    "answer": 10.62
+  },
+  {
+    "id": "ST-06",
+    "split": "test",
+    "dataset": "student",
+    "question": "What is the largest number of absences?",
+    "answer": 75.0
+  },
+  {
+    "id": "ST-07",
+    "split": "test",
+    "dataset": "student",
+    "question": "What is the correlation between G1 and G3?",
+    "answer": 0.8
+  },
+  {
+    "id": "ST-08",
+    "split": "test",
+    "dataset": "student",
+    "question": "How many students attend school MS?",
+    "answer": 46.0
+  },
+  {
+    "id": "ST-09",
+    "split": "test",
+    "dataset": "student",
+    "question": "Which mother's job (Mjob) has the highest average G3?",
+    "answer": "health"
+  },
+  {
+    "id": "ST-10",
+    "split": "test",
+    "dataset": "student",
+    "question": "What percentage of students had extra paid classes?",
+    "answer": 45.82
+  },
+  {
+    "id": "OL-01",
+    "split": "dev",
+    "dataset": "olist",
+    "question": "How many unique orders are there?",
+    "answer": 46631.0
+  },
+  {
+    "id": "OL-02",
+    "split": "dev",
+    "dataset": "olist",
+    "question": "What is the total of all item prices?",
+    "answer": 6064579.1
+  },
+  {
+    "id": "OL-03",
+    "split": "dev",
+    "dataset": "olist",
+    "question": "Which product category has the highest total price?",
+    "answer": "watches_gifts"
+  },
+  {
+    "id": "OL-04",
+    "split": "dev",
+    "dataset": "olist",
+    "question": "What is the average freight value?",
+    "answer": 20.03
+  },
+  {
+    "id": "OL-05",
+    "split": "test",
+    "dataset": "olist",
+    "question": "How many items have order status canceled?",
+    "answer": 232.0
+  },
+  {
+    "id": "OL-06",
+    "split": "test",
+    "dataset": "olist",
+    "question": "Which year has the highest total price?",
+    "answer": 2018.0
+  },
+  {
+    "id": "OL-07",
+    "split": "test",
+    "dataset": "olist",
+    "question": "How many unique sellers are there?",
+    "answer": 2651.0
+  },
+  {
+    "id": "OL-08",
+    "split": "test",
+    "dataset": "olist",
+    "question": "What is the average price of items in the health_beauty category?",
+    "answer": 128.56
+  },
+  {
+    "id": "OL-09",
+    "split": "test",
+    "dataset": "olist",
+    "question": "In 2017, which month number (1 to 12) has the highest total price?",
+    "answer": 11.0
+  },
+  {
+    "id": "OL-10",
+    "split": "test",
+    "dataset": "olist",
+    "question": "What percentage of items have order status delivered?",
+    "answer": 97.87
+  }
+]
