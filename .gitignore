@@ -2,3 +2,5 @@
 .venv/
 .env
 .venv/
+data/*
+!data/README.md
