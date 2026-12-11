@@ -208,5 +208,68 @@
     "dataset": "olist",
     "question": "What percentage of items have order status delivered?",
     "answer": 97.87
+  },
+  {
+    "id": "OR-11",
+    "split": "dev",
+    "dataset": "online_retail",
+    "question": "Which month (as YYYY-MM) had the biggest drop in revenue compared with the month before (ignore returns and rows with zero price)?",
+    "answer": "2011-12"
+  },
+  {
+    "id": "OR-12",
+    "split": "dev",
+    "dataset": "online_retail",
+    "question": "Which customer (CustomerID, as a whole number) has the highest total revenue (ignore returns and rows with zero price)?",
+    "answer": 12346.0
+  },
+  {
+    "id": "OR-13",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "How many countries have total revenue above 10000 (ignore returns and rows with zero price)?",
+    "answer": 6.0
+  },
+  {
+    "id": "OR-14",
+    "split": "test",
+    "dataset": "online_retail",
+    "question": "What is the average revenue per customer, counting only rows with a CustomerID (ignore returns and rows with zero price)?",
+    "answer": 227.54
+  },
+  {
+    "id": "ST-11",
+    "split": "dev",
+    "dataset": "student",
+    "question": "What is the average G3 of students with absences above the median absences, minus the average G3 of the other students?",
+    "answer": 0.72
+  },
+  {
+    "id": "ST-12",
+    "split": "test",
+    "dataset": "student",
+    "question": "How many students have a G3 higher than their G1?",
+    "answer": 143.0
+  },
+  {
+    "id": "OL-11",
+    "split": "dev",
+    "dataset": "olist",
+    "question": "Which product category has the highest average price among categories with at least 100 items?",
+    "answer": "musical_instruments"
+  },
+  {
+    "id": "OL-12",
+    "split": "test",
+    "dataset": "olist",
+    "question": "Which month (as YYYY-MM) had the most unique orders?",
+    "answer": "2017-11"
+  },
+  {
+    "id": "OL-13",
+    "split": "test",
+    "dataset": "olist",
+    "question": "Which order status other than delivered has the highest total price?",
+    "answer": "shipped"
   }
 ]
