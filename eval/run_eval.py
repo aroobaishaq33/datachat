@@ -79,6 +79,8 @@ def run_improved(q, df, profile_text):
 def main():
     mode = "improved" if "--improved" in sys.argv else "baseline"
     split = "test" if "--final-test" in sys.argv else "dev"
+    if "--split" in sys.argv:
+        split = sys.argv[sys.argv.index("--split") + 1]
     with open("eval/questions.json", encoding="utf-8") as f:
         questions = [q for q in json.load(f) if q["split"] == split]
     data = {name: load_csv(path) for name, path in FILES.items()}

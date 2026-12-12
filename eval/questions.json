@@ -271,5 +271,82 @@
     "dataset": "olist",
     "question": "Which order status other than delivered has the highest total price?",
     "answer": "shipped"
+  },
+  {
+    "id": "OR-19",
+    "split": "test_b",
+    "dataset": "online_retail",
+    "question": "Add up quantity times unit price for each invoice first. What is the median of those invoice totals (ignore returns and rows with zero price)?",
+    "answer": 33.0
+  },
+  {
+    "id": "OR-20",
+    "split": "test_b",
+    "dataset": "online_retail",
+    "question": "Sort months in date order and add up monthly revenue as you go. In which month (YYYY-MM) does the running total first reach 50% of the overall total revenue (ignore returns and rows with zero price)?",
+    "answer": "2011-06"
+  },
+  {
+    "id": "OR-21",
+    "split": "test_b",
+    "dataset": "online_retail",
+    "question": "For each month, average the revenue of that month and the two months before it. The window ending in which month (YYYY-MM) has the highest average (ignore returns and rows with zero price)?",
+    "answer": "2011-11"
+  },
+  {
+    "id": "OR-22",
+    "split": "test_b",
+    "dataset": "online_retail",
+    "question": "Among customers with a CustomerID whose first purchase was in 2010-12, how many also bought in at least one month from 2011-06 onward (ignore returns and rows with zero price)?",
+    "answer": 493.0
+  },
+  {
+    "id": "OR-23",
+    "split": "test_b",
+    "dataset": "online_retail",
+    "question": "What percentage of the total revenue from customers with a CustomerID comes from the 10 highest-spending customers (ignore returns and rows with zero price)?",
+    "answer": 23.37
+  },
+  {
+    "id": "ST-16",
+    "split": "test_b",
+    "dataset": "student",
+    "question": "Ignoring students whose G3 is 0, what is the average G3 of female students minus the average G3 of male students?",
+    "answer": -0.66
+  },
+  {
+    "id": "ST-17",
+    "split": "test_b",
+    "dataset": "student",
+    "question": "For which studytime value is the average improvement from G1 to G3 (G3 minus G1) the largest?",
+    "answer": 1.0
+  },
+  {
+    "id": "ST-18",
+    "split": "test_b",
+    "dataset": "student",
+    "question": "Among students with zero past failures, what is the correlation between absences and G3?",
+    "answer": -0.04
+  },
+  {
+    "id": "OL-18",
+    "split": "test_b",
+    "dataset": "olist",
+    "question": "What percentage of orders (count each order_id once) contain more than one item?",
+    "answer": 5.75
+  },
+  {
+    "id": "OL-19",
+    "split": "test_b",
+    "dataset": "olist",
+    "question": "Looking only at months with at least 500 unique orders, which month (YYYY-MM) has the highest share of unique orders with status canceled?",
+    "answer": "2018-02"
+  },
+  {
+    "id": "OL-20",
+    "split": "test_b",
+    "dataset": "olist",
+    "question": "Among sellers with at least 20 items sold, which seller_id has the highest average item price?",
+    "answer": "e882b2a25a10b9c057cc49695f222c19"
   }
 ]
