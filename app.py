@@ -67,6 +67,31 @@ def main():
                 with st.expander("Last code tried"):
                     st.code(out["code"], language="python")
 
+    st.subheader("Weekly revenue forecast")
+    st.caption("Needs the columns InvoiceDate, Quantity and UnitPrice.")
+    if st.button("Forecast next week"):
+        try:
+            from forecast import evaluate, forecast_next_week, weekly_revenue
+
+            weekly = weekly_revenue(df)
+            if len(weekly) < 20:
+                st.error("At least 20 full weeks of data are needed to forecast.")
+            else:
+                result = evaluate(weekly)
+                value = forecast_next_week(weekly, result["alpha"])
+                st.metric("Forecast for the next week", f"{value:,.2f}")
+                st.write(
+                    f"Average test error (MAE): model {result['mae_model']['test']:,.2f}, "
+                    f"naive baseline {result['mae_naive']['test']:,.2f}."
+                )
+                if not result["model_beats_naive_on_test"]:
+                    st.warning(
+                        "The model did not beat the naive baseline (repeating last "
+                        "week), so do not rely on this forecast."
+                    )
+        except Exception:
+            st.error("Could not forecast from this file. Check the columns listed above.")
+
 
 if __name__ == "__main__":
     main()
