@@ -53,7 +53,7 @@ https://datachat-3moji2jvcwz2fnfixilacy.streamlit.app
 - DataChat uses Python code to calculate answers from your spreadsheet. It does not explain the meaning of column names or data categories.
 - The application cannot provide information that is not included in your dataset, such as current weather conditions.
 - Asking for information from every row may produce a lengthy result. Request a count or summary when possible.
-- A forecasting feature is available but baseline is naive so it should not be relied on.
+- A forecasting feature is available but the forecast did not beat the baseline so it should not be relied on.
 - If your CSV contains more than 100,000 rows, only the first 100,000 rows are processed.
 
 ## Troubleshooting
