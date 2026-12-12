@@ -19,7 +19,7 @@ The application uses Gemini to generate pandas code, runs that code on the uploa
 ## How it works
 
 1. Once a CSV is uploaded, the application examines the dataset and creates a profile containing information about its columns and data types.
-2. It prepares instructions for Gemini(gemini-3.5-flash-lite) using the data profile, project rules and three worked examples from the pipeline.
+2. It prepares instructions for Gemini (`gemini-3.5-flash-lite`) using the data profile, project rules and three worked examples from the pipeline.
 3. Gemini generates pandas code based on the user's question.
 4. Before execution, the generated code is checked and then run in a separate restricted process with a 10-second timeout.
 5. If execution fails, the error is provided to Gemini so it can attempt a correction. The application allows a maximum of two repair attempts. If the problem remains, it returns a message explaining that it could not determine the answer.
@@ -100,7 +100,8 @@ Additional information about the datasets and their licences is available in `da
 
 The raw Olist dataset is not included in the repository. It must be downloaded separately from Kaggle. The Olist sample used in this project is reconstructed from the original Kaggle files using a random seed of 42.
 
-Olist is licensed under CC BY-NC-SA 4.0. Online Retail and Student Performance are licensed under CC BY 4.0. Please follow each licence when you reuse the data.
+<!-- CHANGED -->
+Olist is licensed under CC BY-NC-SA 4.0. The Olist sample file is not included in this repository. Anyone who rebuilds it from the Kaggle files must follow the same licence terms. Online Retail and Student Performance are licensed under CC BY 4.0. Please follow the relevant licence conditions when reusing these datasets.
 
 ## Evaluation results
 
@@ -116,15 +117,20 @@ The following results were reported by Arooba:
 
 **Additional verification by Rabia:**
 
-- All 50 ground-truth answers were  re-checked using pandas, and all 50 matched. For retail-related questions, the verification used `Quantity > 0` and `UnitPrice > 0` as the stated conditions. The verification script is `eval/verify_ground_truth.py`.
-- Security testing was also performed against the execution sandbox. Before the security fix, 2 out of 27 adversarial tests passed through the restrictions. After the fix, none of the 27 tests passed through.
+- All 50 ground-truth answers were re-checked using pandas, and all 50 matched. For retail-related questions, the verification used `Quantity > 0` and `UnitPrice > 0` as the stated conditions. The verification script is `eval/verify_ground_truth.py`.
+- Security testing was performed against the execution sandbox. Before the security fix, 2 out of 27 adversarial tests were not blocked. After the fix, all 27 tests were stopped.
+- After the security fix, 150 saved code snippets were re-run through the updated sandbox. None were blocked and none failed during execution. This confirms that the saved code still runs, but it does not establish that the answers produced by that code are still correct.
 
 The evaluation scores above were obtained using the sandbox before this security fix.
+
+A separate analysis is available in [`eval/error_analysis.md`](eval/error_analysis.md). It examines the 12 failed runs across 5 distinct questions and discusses the likely causes of each failure.
 
 ## Run the checks
 
 - Check the answers: `python eval\verify_ground_truth.py`
 - Test the sandbox: `python tests\test_sandbox_adversarial.py`
+<!-- CHANGED -->
+- Run the sandbox regression test: `python tests\test_sandbox_regression.py`. It needs the three data files in the `data` folder, including a rebuilt Olist sample.
 
 Sandbox results before the fix are in `tests/sandbox_results.txt`. Results after the fix are in `tests/sandbox_results_after.txt`.
 
@@ -149,3 +155,8 @@ A forecasting feature was considered during development but has not been impleme
 **Semester:** Fall 2026  
 **Instructor:** Dr. Ahmad Mustafa
 
+## AI-use log
+
+- **Dec 12, 2026:** Claude reviewed my README draft and identified sections that needed to be rewritten in my own words. It also highlighted an empty setup step, an unfinished evaluation note and some missing dataset information. I used this feedback to revise the documentation and improve its clarity.
+<!-- CHANGED -->
+- **Dec 13, 2026:** Claude reviewed my README and `data/README.md` and pointed out what to change: add the regression test result, fix the licence wording, link the error analysis, and check claims against `app.py`. I made the edits.
