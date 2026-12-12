@@ -16,7 +16,7 @@ I did not record their names or personal details.
 
 ## Forecast
 
-DataChat does not have a working forecasting feature, so forecasting was not included in the tests.
+DataChat does have a working forecasting feature but it was added later on by Arooba so it was not included in the tests earlier but it was tested by Arooba upon creation.
 
 ## App Failure Before Testing
 

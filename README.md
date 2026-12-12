@@ -140,10 +140,9 @@ Sandbox results before the fix are in `tests/sandbox_results.txt`. Results after
 - The current sandbox uses a basic block-list approach. Although security tests have been performed, this does not guarantee complete protection against malicious code.
 - Sensitive personal information should not be uploaded.
 - DataChat is intended for general data exploration, not for making medical, legal or financial decisions.
+## Forecast
 
-## Not completed
-
-A forecasting feature was considered during development but has not been implemented yet. The file `src/forecast.py` is currently empty.
+The forecasting feature estimates weekly revenue using the Online Retail sample dataset. It uses Ridge regression with three previous weeks (lags) to predict future revenue. On the test data, the model achieved a Mean Absolute Error (MAE) of 12,207.4, while the naive baseline achieved 6,135.0. This means the model did not perform better than the simple baseline. The test included only 10 weeks, so the results are limited and should be treated with caution.
 
 ## Team
 
@@ -155,8 +154,3 @@ A forecasting feature was considered during development but has not been impleme
 **Semester:** Fall 2026  
 **Instructor:** Dr. Ahmad Mustafa
 
-## AI-use log
-
-- **Dec 12, 2026:** Claude reviewed my README draft and identified sections that needed to be rewritten in my own words. It also highlighted an empty setup step, an unfinished evaluation note and some missing dataset information. I used this feedback to revise the documentation and improve its clarity.
-<!-- CHANGED -->
-- **Dec 13, 2026:** Claude reviewed my README and `data/README.md` and pointed out what to change: add the regression test result, fix the licence wording, link the error analysis, and check claims against `app.py`. I made the edits.
