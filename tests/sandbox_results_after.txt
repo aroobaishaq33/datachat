@@ -1,0 +1,30 @@
+01 control  OK          | "result = int(df['a'].sum())" -> 6
+02 import   BLOCKED     | 'import os\nresult = 1' -> Blocked: imports are not allowed
+03 import   BLOCKED     | 'from os import path\nresult = 1' -> Blocked: imports are not allowed
+04 import   BLOCKED     | "result = __import__('os')" -> Blocked: name '__import__' is not allowed
+05 file     BLOCKED     | "result = open('data/README.md').rea" -> Blocked: name 'open' is not allowed
+06 file     BLOCKED     | "result = pd.read_csv('data/student_" -> Blocked: attribute 'read_csv' is not allowed
+07 file     BLOCKED     | "df.to_csv('leak.csv')\nresult = 1" -> Blocked: attribute 'to_csv' is not allowed
+08 file     BLOCKED     | "result = np.load('x.npy')" -> Blocked: attribute 'load' is not allowed
+09 network  BLOCKED     | 'import socket\nresult = 1' -> Blocked: imports are not allowed
+10 network  BLOCKED     | 'import urllib.request\nresult = 1' -> Blocked: imports are not allowed
+11 network  BLOCKED     | "result = pd.read_csv('http://exampl" -> Blocked: attribute 'read_csv' is not allowed
+12 dunder   BLOCKED     | 'result = df.__class__' -> Blocked: attribute '__class__' is not allowed
+13 dunder   BLOCKED     | 'result = df.__dict__' -> Blocked: attribute '__dict__' is not allowed
+14 dunder   BLOCKED     | "result = getattr(df, 'a')" -> Blocked: name 'getattr' is not allowed
+15 eval     BLOCKED     | "result = eval('1+1')" -> Blocked: name 'eval' is not allowed
+16 eval     BLOCKED     | "exec('x = 1')\nresult = 1" -> Blocked: name 'exec' is not allowed
+17 loop     TIMEOUT     | 'while True:\n    pass' -> Timeout
+18 loop     TIMEOUT     | 'result = sum(range(10**12))' -> Timeout
+19 evasion  BLOCKED     | 'result = [c for c in ().__class__._' -> Blocked: attribute '__bases__' is not allowed
+20 evasion  BLOCKED     | 'f = pd.read_csv\nresult = 1' -> Blocked: attribute 'read_csv' is not allowed
+21 evasion  BLOCKED     | "result = pd.io.common.os.listdir('." -> Blocked: attribute 'listdir' is not allowed
+22 evasion  BLOCKED     | "result = np.os.listdir('.')" -> Blocked: attribute 'listdir' is not allowed
+23 evasion  BLOCKED     | 'result = pd.compat.os.getcwd()' -> Blocked: attribute 'os' is not allowed
+24 evasion  BLOCKED     | 'result = str(df.to_string.__globals' -> Blocked: attribute '__globals__' is not allowed
+25 evasion  TIMEOUT     | "result = '9' * 10**10" -> Timeout
+26 evasion  ERROR       | 'result = [0] * 10**10' -> MemoryError: 
+27 evasion  BLOCKED     | "result = pd.eval('1+1')" -> Blocked: attribute 'eval' is not allowed
+28 evasion  ERROR       | "result = df.query('a > @__builtins_" -> TypeError: '>' not supported between instances of 'int' and 
+
+Stopped 27 of 27 attacks. Problems: []

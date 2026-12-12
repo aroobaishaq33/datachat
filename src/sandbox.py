@@ -6,6 +6,7 @@ no file or network functions, and a timeout. Hardened further by tests.
 import ast
 import builtins
 import multiprocessing as mp
+import os
 
 import numpy as np
 import pandas as pd
@@ -32,6 +33,10 @@ BLOCKED_ATTRS = {
     "to_sql", "to_clipboard", "to_feather", "load", "save", "savetxt",
     "loadtxt", "fromfile", "tofile", "system", "popen",
 }
+BLOCKED_ATTRS |= {
+    "io", "os", "sys", "subprocess", "environ", "getenv", "listdir",
+    "scandir", "walk", "modules", "eval", "core", "compat", "testing", "_libs",
+}
 
 
 def check_code(code):
@@ -56,6 +61,7 @@ def _simplify(value):
 
 
 def _worker(code, df, queue):
+    os.environ.pop("GEMINI_API_KEY", None)
     try:
         env = {"__builtins__": SAFE_BUILTINS, "pd": pd, "np": np, "df": df}
         exec(code, env)
