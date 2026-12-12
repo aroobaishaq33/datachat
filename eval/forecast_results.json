@@ -1,0 +1,21 @@
+{
+  "weeks_used": 52,
+  "rows": {
+    "train": 29,
+    "validation": 10,
+    "test": 10
+  },
+  "alpha": 100,
+  "mean_weekly_revenue": 18796.89,
+  "mae_naive": {
+    "train": 8813.19,
+    "validation": 2222.89,
+    "test": 6135.0
+  },
+  "mae_model": {
+    "train": 5903.57,
+    "validation": 2283.53,
+    "test": 12207.4
+  },
+  "model_beats_naive_on_test": false
+}
