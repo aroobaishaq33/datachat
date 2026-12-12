@@ -67,9 +67,8 @@ def build_repair_prompt(prompt, code, error):
             + "\n```\nIt failed with this error: " + error
             + "\nFix the code. Reply with the corrected code block only.")
 
-
 def extract_code(text):
-    match = re.search(r"```(?:python)?\s*(.*?)```", text, re.DOTALL)
+    match = re.search(r"```[a-zA-Z]*\s*\n(.*?)```", text, re.DOTALL)
     return (match.group(1) if match else text).strip()
 
 

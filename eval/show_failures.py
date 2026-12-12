@@ -1,6 +1,6 @@
 import json
 
-with open("eval/results_improved_test_b.json", encoding="utf-8") as f:
+with open("eval/results_baseline_test_b.json", encoding="utf-8") as f:
     records = json.load(f)
 for r in records:
     if not r["correct"]:
